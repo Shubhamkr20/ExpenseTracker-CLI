@@ -1,0 +1,4 @@
+Expense Report
+==================
+434335 | 456.0 | OTHER | dfdf4343 | 345.0 | OTHER | 43f
+Total: RS801.0

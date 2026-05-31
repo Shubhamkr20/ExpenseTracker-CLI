@@ -9,6 +9,8 @@ fun main(){
         println("5.Filter by Category")
         println("6.Monthly Summary")
         println("7.Top Categories(Bonus)")
+        println("8.Highest Expense(Bonus)")
+        println("9.Export to File(Bonus)")
         println("0.Exit")
         println("Enter choice")
         when(readLine()?.toIntOrNull()){
@@ -72,6 +74,13 @@ fun main(){
             //-----------------Top Categories---------------
             7->{
                 manager.topCategories()
+            }
+            8->{
+                val exp=manager.highestExpense()
+                println("Highest expense $exp")
+            }
+            9->{
+                manager.exportToFile()
             }
 
 

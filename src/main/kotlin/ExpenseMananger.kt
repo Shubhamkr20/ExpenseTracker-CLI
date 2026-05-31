@@ -64,6 +64,24 @@ class ExpenseMananger {
 
     }
 
+    //---------------Highest single expense--------------
+    fun highestExpense():Expense?{
+        return expenses.maxByOrNull { it.amount }
+
+    }
+
+    //-------------Export to file----------
+    fun exportToFile(){
+        val fileContent=buildString {
+            append("Expense Report\n")
+            append("==================\n")
+            expenses.forEach { append("${it.date} | ${it.amount} | ${it.category} | ${it.description}") }
+            append("\nTotal: RS${getTotalExpense()}")
+        }
+        java.io.File("expense.report.txt").writeText(fileContent)
+        println("Expoted to expense.report.txt")
+    }
+
 
 
 
