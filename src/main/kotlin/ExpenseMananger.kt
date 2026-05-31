@@ -50,6 +50,20 @@ class ExpenseMananger {
         }
     }
 
+    //---------------BONUS-------------------
+    //---------------TOP 3 CATEGORIES-----------
+    fun topCategories(){
+        val result=expenses
+            .groupBy { it.category }
+            .mapValues { it.value.size}
+            .toList()
+            .sortedByDescending { it.second }
+            .take(3)
+        println("Top  categories")
+        result.forEach { println("${it.first}->${it.second} expenses") }
+
+    }
+
 
 
 

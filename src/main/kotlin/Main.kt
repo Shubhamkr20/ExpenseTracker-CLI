@@ -8,6 +8,7 @@ fun main(){
         println("4.Total Expense")
         println("5.Filter by Category")
         println("6.Monthly Summary")
+        println("7.Top Categories(Bonus)")
         println("0.Exit")
         println("Enter choice")
         when(readLine()?.toIntOrNull()){
@@ -68,6 +69,13 @@ fun main(){
                 manager.monthlySummary()
 
             }
+            //-----------------Top Categories---------------
+            7->{
+                manager.topCategories()
+            }
+
+
+
             //---------Exit---------
             0->{
                 println("Existing")
