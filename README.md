@@ -1,19 +1,53 @@
-# Expense Tracker CLI Application (Kotlin)
+# 💰 Expense Tracker CLI Application (Kotlin)
 
-## 📌 Project Overview
-This is a **Command Line Interface (CLI) Expense Tracker** application built using **Kotlin**.  
-It allows users to manage daily expenses by adding, deleting, viewing, and analyzing expenses via the terminal.
+A **Command Line Interface (CLI) based Expense Tracker** built using **Kotlin**.  
+This project allows users to manage expenses by adding, deleting, viewing, filtering, and analyzing spending data.
+
+The project is designed to demonstrate **basic to intermediate Kotlin concepts** and is suitable for **technical interviews**.
 
 ---
 
-## 🧱 Project Structure & Design Decisions
+## 📌 Features
 
-### 1️⃣ ExpenseCategory (Enum)
+### Core Features
+- ➕ Add an expense
+- 🗑️ Delete an expense by index
+- 📋 View all expenses
+- 💵 Calculate total expense
+- 🏷️ Filter expenses by category
+- 📆 Monthly expense summary
 
-**Why Enum is Used**
-- Restricts expense categories to predefined values
-- Prevents invalid user input
-- Improves type safety and readability
+### Bonus Features
+- ⭐ Show **Top 3 Expense Categories**
+- 🔝 Show **Highest Single Expense**
+- 📄 Export expense report to a file
+
+---
+
+## 🛠️ Technologies Used
+
+- Kotlin
+- JDK 17+
+- IntelliJ IDEA
+- Git & GitHub
+- Command Line Interface (CLI)
+
+---
+
+## 📂 Project Structure
+src/main/kotlin
+│
+├── Expense.kt
+├── ExpenseCategory.kt
+├── ExpenseMananger.kt
+└── Main.kt
+
+
+---
+
+## 🧱 Class Design
+
+### 1️⃣ ExpenseCategory (Enum Class)
 
 ```kotlin
 enum class ExpenseCategory {
@@ -24,121 +58,108 @@ enum class ExpenseCategory {
     ENTERTAINMENT,
     OTHER
 }
-```
+Explanation
+Enum restricts category values to predefined constants
+Prevents invalid input
+Improves type safety and readability
 
----
-
-### 2️⃣ Expense (Data Class)
-
-**Why Data Class is Used**
-- Designed for holding data
-- Automatically provides `toString()`, `equals()`, and `hashCode()`
-- Makes debugging and printing easier
-
-```kotlin
+2️⃣ Expense (Data Class)
 data class Expense(
     val amount: Double,
     val category: ExpenseCategory,
     val description: String,
     val date: String
 )
-```
-
----
-
-### 3️⃣ ExpenseManager (Business Logic Layer)
-
-**Why ExpenseManager Exists**
-- Separates business logic from user interface
-- Manages expense storage and operations
-- Follows single-responsibility principle
-
-```kotlin
-class ExpenseManager {
+Explanation
+Represents a single expense record
+Uses data class to automatically generate:
+toString()
+equals()
+hashCode()
+3️⃣ ExpenseMananger (Business Logic Class)
+class ExpenseMananger {
     private val expenses = mutableListOf<Expense>()
 }
-```
-
----
-
-### 4️⃣ Main Function (CLI Layer)
-
-**Purpose**
-- Handles user interaction
-- Reads inputs from terminal
-- Calls methods from `ExpenseManager`
-- Keeps UI logic separate from business logic
-
----
-
-## 🔧 Core Functionalities
-
-### ➕ Add Expense
-Adds a new expense to the list.
-
-**Time Complexity:** O(1)
-
----
-
-### ❌ Delete Expense
-Deletes an expense using index with error handling.
-
-**Time Complexity:** O(n)
-
----
-
-### 📄 View Expenses
-Displays all expenses with index numbers.
-
-**Time Complexity:** O(n)
-
----
-
-### 💰 Total Expense
-Calculates total spending using Kotlin `sumOf`.
-
-**Time Complexity:** O(n)
-
----
-
-### 🔍 Filter by Category
-Filters expenses using `filter` and lambda expressions.
-
-**Time Complexity:** O(n)
-
----
-
-### 📊 Monthly Summary
-Groups expenses by month (`YYYY-MM`) using `groupBy`.
-
-**Time Complexity:** O(n)
-
----
-
-## 🛠 Data Structures Used
-- `MutableList<Expense>` – stores expenses dynamically
-- `Enum` – restricts category values
-- Kotlin collection operations (`filter`, `groupBy`, `sumOf`)
-
----
-
-## 🧠 Algorithm Complexity Summary
-
-| Operation | Time Complexity |
-|----------|----------------|
-| Add Expense | O(1) |
-| Delete Expense | O(n) |
-| View Expenses | O(n) |
-| Total Expense | O(n) |
-| Filter by Category | O(n) |
-| Monthly Summary | O(n) |
-
----
-
-## 🧠 Interview Summary
-> “I designed this project using enums, data classes, collections, and functional programming to build a clean and maintainable Kotlin CLI application.”
-
----
-
-## 👨‍💻 Author
-**Shubham Kumar**
+Responsibilities
+Store expenses
+Perform calculations
+Filter data
+Generate summaries
+Handle bonus features
+4️⃣ Main.kt (Main Function / Entry Point)
+fun main() {
+    val manager = ExpenseMananger()
+    while (true) {
+        // menu + user input
+    }
+}
+Explanation
+Acts as the starting point of the application
+Displays menu options
+Accepts user input using readLine()
+Calls methods from ExpenseMananger
+Uses an infinite loop until user selects Exit
+📊 Data Structures Used
+Data Structure	Purpose
+MutableList<Expense>	Store all expenses
+List<Expense>	Store filtered expenses
+Map<String, List<Expense>>	Monthly grouping
+Map<ExpenseCategory, List<Expense>>	Category grouping
+⚙️ Algorithm Complexity (Interview Focus)
+➕ Add Expense
+Operation: expenses.add(expense)
+Time Complexity: O(1)
+Reason: Appending to list
+🗑️ Delete Expense
+Operation: expenses.removeAt(index)
+Time Complexity: O(n)
+Reason: Elements shift after deletion
+📋 View Expenses
+Operation: Iteration using forEach
+Time Complexity: O(n)
+💵 Total Expense
+Operation: sumOf { it.amount }
+Time Complexity: O(n)
+🏷️ Filter by Category
+Operation: filter { it.category == category }
+Time Complexity: O(n)
+📆 Monthly Summary
+Operation: groupBy { it.date.substring(0,7) }
+Time Complexity: O(n)
+⭐ Top 3 Categories (Bonus)
+Operation: Group → count → sort → take(3)
+Time Complexity: O(n log n)
+🔝 Highest Expense (Bonus)
+Operation: maxByOrNull { it.amount }
+Time Complexity: O(n)
+📄 Export to File (Bonus)
+Operation: Write all expenses to file
+Time Complexity: O(n)
+▶️ Sample Menu Output
+Expense Tracker
+1. Add Expense
+2. Delete Expense
+3. View Expense
+4. Total Expense
+5. Filter by Category
+6. Monthly Summary
+7. Top Categories
+8. Highest Expense
+9. Export to File
+0. Exit
+🧠 Concepts Demonstrated
+Kotlin classes and data classes
+Enum usage
+Mutable collections
+Lambda expressions
+Exception handling
+Grouping and filtering
+CLI-based interaction
+Algorithm complexity analysis
+🚀 Future Improvements
+Validate date format
+Persistent storage (database or file)
+Edit expense functionality
+Currency selection
+Android or Web UI version
+👨
