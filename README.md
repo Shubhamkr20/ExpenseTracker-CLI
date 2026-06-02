@@ -3,7 +3,7 @@
 A **Command Line Interface (CLI) based Expense Tracker** built using **Kotlin**.  
 This project allows users to manage expenses by adding, deleting, viewing, filtering, and analyzing spending data.
 
-The project is designed to demonstrate **basic to intermediate Kotlin concepts** and is suitable for **technical interviews**.
+
 
 ---
 
